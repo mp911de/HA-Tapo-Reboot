@@ -1,0 +1,7 @@
+unavailable:
+  fields:
+    for:
+      required: true
+      default: "00:05:00"
+      selector:
+        duration:

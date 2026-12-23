@@ -1,0 +1,46 @@
+name: Validate
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 5 * * 1"
+
+permissions: {}
+
+jobs:
+  hassfest:
+    name: Hassfest
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: home-assistant/actions/hassfest@master
+
+  pytest:
+    name: Pytest
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - name: Install Home Assistant test package
+        run: pip install pytest-homeassistant-custom-component
+      - name: Install TP-Link Smart Home requirements
+        run: |
+          python - > requirements-tplink.txt <<'EOF'
+          import json
+          from pathlib import Path
+          import homeassistant.components as components
+
+          manifest = Path(components.__path__[0]) / "tplink" / "manifest.json"
+          print(*json.loads(manifest.read_text())["requirements"], sep="\n")
+          EOF
+          constraints=$(python -c "import homeassistant; print(homeassistant.__path__[0])")/package_constraints.txt
+          pip install -c "$constraints" -r requirements-tplink.txt pytest-homeassistant-custom-component
+      - name: Run tests
+        run: pytest

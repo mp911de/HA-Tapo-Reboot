@@ -1,0 +1,33 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "description": "Adds an action that reboots Tapo devices from the TP-Link Smart Home integration. There is nothing to configure."
+      }
+    }
+  },
+  "services": {
+    "reboot": {
+      "name": "Reboot",
+      "description": "Reboots Tapo devices.",
+      "fields": {
+        "device_id": {
+          "name": "Devices",
+          "description": "The TP-Link Smart Home devices to reboot."
+        }
+      }
+    }
+  },
+  "triggers": {
+    "unavailable": {
+      "name": "Tapo device unavailable",
+      "description": "Triggers when all entities of a TP-Link Smart Home device have been unavailable for the given time.",
+      "fields": {
+        "for": {
+          "name": "For",
+          "description": "How long the device must stay unavailable."
+        }
+      }
+    }
+  }
+}

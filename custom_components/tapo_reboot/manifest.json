@@ -1,0 +1,14 @@
+{
+  "domain": "tapo_reboot",
+  "name": "Tapo Reboot",
+  "after_dependencies": ["tplink"],
+  "codeowners": ["@mp911de"],
+  "config_flow": true,
+  "documentation": "https://github.com/mp911de/HA-Tapo-Reboot",
+  "integration_type": "service",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/mp911de/HA-Tapo-Reboot/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "0.1.0"
+}
